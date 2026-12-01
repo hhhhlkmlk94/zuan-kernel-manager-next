@@ -25,7 +25,10 @@ android {
 
         ndk {
             //noinspection ChromeOsAbiSupport
-            abiFilters += listOf("armeabi-v7a", "arm64-v8a")
+            val onlyAbi = (project.findProperty("onlyAbi") as String?)
+                ?.takeIf { it in listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64") }
+                ?: "arm64-v8a"
+            abiFilters += onlyAbi
         }
 
         // DIMATIKAN: minSdk 29 sudah tidak butuh support library untuk vector

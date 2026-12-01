@@ -647,7 +647,7 @@ fun ProcessManagerScreen(
             icon = { Icon(Icons.Outlined.Delete, contentDescription = null) },
             title = { Text(stringResource(R.string.kill)) },
             text = {
-                Text("Terminate ${currentProcess.appName} (PID ${currentProcess.pid})? This sends SIGKILL and cannot be undone.")
+                Text(stringResource(R.string.proc_kill_confirm_fmt, currentProcess.appName, currentProcess.pid))
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -667,7 +667,7 @@ fun ProcessManagerScreen(
             onDismissRequest = { showForceStopConfirm = false },
             icon = { Icon(Icons.Outlined.Stop, contentDescription = null) },
             title = { Text(stringResource(R.string.force_stop)) },
-            text = { Text("Force-stop ${currentProcess.packageName}? Android will stop the application and its processes.") },
+            text = { Text(stringResource(R.string.proc_force_stop_confirm_fmt, currentProcess.packageName)) },
             confirmButton = {
                 TextButton(onClick = {
                     showForceStopConfirm = false
@@ -976,7 +976,7 @@ fun ProcessSearchRow(
             onValueChange = onQueryChange,
             singleLine = true,
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-            placeholder = { Text("Search process, package or PID") },
+            placeholder = { Text(stringResource(R.string.proc_search_hint)) },
             modifier = Modifier
                 .weight(1f)
                 .then(if (isGlassActive) Modifier.zkmLiquidSurface(18.dp) else Modifier),
@@ -997,7 +997,7 @@ fun ProcessSearchRow(
         Spacer(Modifier.width(8.dp))
         Column(horizontalAlignment = Alignment.End) {
             Text("$shown / $total", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = textColor)
-            Text("visible", style = MaterialTheme.typography.labelSmall, color = hintColor)
+            Text(stringResource(R.string.proc_visible_label), style = MaterialTheme.typography.labelSmall, color = hintColor)
         }
     }
 }

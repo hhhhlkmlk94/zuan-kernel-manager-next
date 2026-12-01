@@ -819,17 +819,17 @@ fun IconShapeSelectionSheetContent(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(Modifier.padding(16.dp)) {
-                Text("Per-menu images", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+                Text(stringResource(R.string.wall_per_menu_images), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Give each Home menu its own image. The selected image replaces the default icon only for that menu.",
+                    stringResource(R.string.wall_per_menu_images_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(12.dp))
-                Text("Selected: $selectedMenuName", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(R.string.wall_selected_fmt, selectedMenuName), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.height(10.dp))
-                Text("Shape for this menu", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.wall_shape_for_menu), style = MaterialTheme.typography.labelLarge)
                 Spacer(Modifier.height(6.dp))
                 val menuShape = menuShapeStyles[selectedMenuId]?.let { ZkmIconShapeStyle.fromName(it) } ?: ZkmIconShapeStyle.DEFAULT
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -843,7 +843,7 @@ fun IconShapeSelectionSheetContent(
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Auto color from image", modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.wall_auto_color_image), modifier = Modifier.weight(1f))
                     ZkmSwitch(checked = autoImageColor, onCheckedChange = { viewModel.setAutoIconImageColor(it) })
                 }
                 Spacer(Modifier.height(8.dp))
@@ -881,12 +881,12 @@ fun IconShapeSelectionSheetContent(
                     Button(
                         onClick = { iconImagePicker.launch(arrayOf("image/*")) },
                         modifier = Modifier.weight(1f)
-                    ) { Text("Choose image") }
+                    ) { Text(stringResource(R.string.wall_choose_image)) }
                     OutlinedButton(
                         onClick = { viewModel.clearCustomIconImageForMenu(selectedMenuId) },
                         enabled = selectedPath != null,
                         modifier = Modifier.weight(1f)
-                    ) { Text("Remove") }
+                    ) { Text(stringResource(R.string.wall_remove_image)) }
                 }
             }
         }
@@ -923,13 +923,13 @@ fun IconShapeSelectionSheetContent(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(Modifier.padding(16.dp)) {
-                Text("Icon theme presets", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+                Text(stringResource(R.string.wall_icon_presets), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
                 Spacer(Modifier.height(4.dp))
-                Text("Export shapes, per-menu images and theme colors into one portable JSON preset.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.wall_icon_presets_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { presetExport.launch("zkm-icon-theme.json") }, modifier = Modifier.weight(1f)) { Text("Export") }
-                    OutlinedButton(onClick = { presetImport.launch(arrayOf("application/json", "text/*")) }, modifier = Modifier.weight(1f)) { Text("Import") }
+                    Button(onClick = { presetExport.launch("zkm-icon-theme.json") }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.wall_export)) }
+                    OutlinedButton(onClick = { presetImport.launch(arrayOf("application/json", "text/*")) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.wall_import)) }
                 }
             }
         }

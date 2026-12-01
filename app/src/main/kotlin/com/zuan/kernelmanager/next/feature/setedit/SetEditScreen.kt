@@ -637,7 +637,7 @@ fun SetEditScreen(
             Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(24.dp)) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.lp_recently_deleted), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                    Text("${deletedHistory.size} items", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(stringResource(R.string.setedit_items_count_fmt, deletedHistory.size), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 if (deletedHistory.isEmpty()) {
@@ -810,7 +810,7 @@ fun HistoryItemCard(historyItem: EditHistoryItem, onRestore: () -> Unit, primary
                     Text(historyItem.item.key, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Spacer(modifier = Modifier.height(4.dp))
-                Text("Value: ${historyItem.item.value}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.setedit_value_fmt, historyItem.item.value), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(timeString, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
             }
             IconButton(onClick = onRestore, modifier = Modifier.background(primaryColor.copy(alpha = 0.1f), CircleShape).size(40.dp)

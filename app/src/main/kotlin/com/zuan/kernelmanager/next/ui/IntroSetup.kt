@@ -610,7 +610,7 @@ private fun ProfileStep(
             onValueChange = { if (it.length <= 32) name = it },
             singleLine = true,
             label = { Text(stringResource(R.string.intro_setup_profile_name)) },
-            placeholder = { Text("Your Name") },
+            placeholder = { Text(stringResource(R.string.intro_your_name_hint)) },
             shape = RoundedCornerShape(18.dp),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             colors = OutlinedTextFieldDefaults.colors(

@@ -5,6 +5,10 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val allAbis = listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+val onlyAbi: String = providers.gradleProperty("onlyAbi").orNull?.takeIf { it in allAbis } ?: "arm64-v8a"
+val ciKeystorePath: String? = (System.getenv("KEYSTORE_PATH") ?: System.getenv("KEYSTORE_FILE"))?.takeIf { it.isNotBlank() && file(it).exists() }
+
 android {
     namespace = "com.zuan.kernelmanager.next"
     compileSdk = 37
@@ -23,15 +27,27 @@ android {
         
         // DEFAULT VALUE - TARUH DI SINI
         buildConfigField("boolean", "ENABLE_BETA_FEATURES", "true")
+
+        ndk {
+            abiFilters += onlyAbi
+        }
     }
 
-    // Signing key for CI builds. It is only used when KEYSTORE_FILE is set (GitHub Actions does that
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include(onlyAbi)
+            isUniversalApk = false
+        }
+    }
+
+    // Signing key for CI builds. It is only used when KEYSTORE_PATH or KEYSTORE_FILE is set (GitHub Actions does that
     // from your repository secrets). Locally nothing changes.
     signingConfigs {
         create("ci") {
-            val keystorePath = System.getenv("KEYSTORE_FILE")
-            if (!keystorePath.isNullOrBlank() && file(keystorePath).exists()) {
-                storeFile = file(keystorePath)
+            if (ciKeystorePath != null) {
+                storeFile = file(ciKeystorePath)
                 storePassword = System.getenv("KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("KEY_ALIAS")
                 keyPassword = System.getenv("KEY_PASSWORD")
@@ -189,22 +205,24 @@ val acsProps = if (keystorePropertiesFile.exists()) {
         .associate { it.substringBefore('=').trim() to it.substringAfter('=').trim() }
 } else emptyMap()
 
-android {
-    signingConfigs {
-        maybeCreate("release").apply {
-            val sf = acsProps["storeFile"]
-            val sp = acsProps["storePassword"]
-            val ka = acsProps["keyAlias"]
-            val kp = acsProps["keyPassword"]
-            if (!sf.isNullOrBlank()) storeFile = file(sf)
-            if (!sp.isNullOrBlank()) storePassword = sp
-            if (!ka.isNullOrBlank()) keyAlias = ka
-            if (!kp.isNullOrBlank()) keyPassword = kp
+val acsStoreFile = acsProps["storeFile"]?.takeIf { it.isNotBlank() && file(it).exists() }
+if (ciKeystorePath == null && acsStoreFile != null) {
+    android {
+        signingConfigs {
+            maybeCreate("release").apply {
+                val sp = acsProps["storePassword"]
+                val ka = acsProps["keyAlias"]
+                val kp = acsProps["keyPassword"]
+                storeFile = file(acsStoreFile)
+                if (!sp.isNullOrBlank()) storePassword = sp
+                if (!ka.isNullOrBlank()) keyAlias = ka
+                if (!kp.isNullOrBlank()) keyPassword = kp
+            }
         }
-    }
-    buildTypes {
-        getByName("release") {
-            signingConfig = signingConfigs.getByName("release")
+        buildTypes {
+            getByName("release") {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 }

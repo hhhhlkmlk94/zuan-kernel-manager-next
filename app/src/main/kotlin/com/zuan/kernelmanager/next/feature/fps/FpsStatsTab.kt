@@ -260,7 +260,7 @@ private fun SessionCard(
                 }
                 Column(horizontalAlignment = Alignment.End) {
                     Text("%.0f".format(session.avgFps), color = getFpsColor(session.avgFps), fontWeight = FontWeight.ExtraBold, fontSize = 24.sp)
-                    Text("AVG FPS", color = subContentColor, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.fps_avg_label), color = subContentColor, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -411,7 +411,7 @@ private fun TempWarningBanner(maxTemp: Float, seconds: Long) {
     ) {
         Icon(Icons.Default.Warning, null, tint = ColWarn, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(10.dp))
-        Text("SoC temperature too high  MAX:%.1f°C".format(maxTemp), color = ColWarn, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+        Text(stringResource(R.string.fps_soc_temp_high_fmt, maxTemp), color = ColWarn, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
         if (seconds > 0) Text("≥90°C ${seconds}s", color = ColWarn, fontSize = 11.sp)
     }
 }

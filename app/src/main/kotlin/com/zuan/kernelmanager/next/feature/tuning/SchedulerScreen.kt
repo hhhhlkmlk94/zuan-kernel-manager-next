@@ -301,7 +301,7 @@ fun SchedulerScreen(
             },
             text = {
                 Column {
-                    Text("Current value: $editValue", color = subContentColor, fontSize = 12.sp)
+                    Text(stringResource(R.string.sched_current_value_fmt, editValue), color = subContentColor, fontSize = 12.sp)
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = editValue,

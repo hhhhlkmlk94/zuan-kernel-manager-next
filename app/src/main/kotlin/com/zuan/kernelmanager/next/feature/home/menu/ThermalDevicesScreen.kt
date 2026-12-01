@@ -317,12 +317,12 @@ fun ThermalDevicesScreen(
                                     containerColor = if(isGlassActive) Color(0xFF1D1D1D) else MaterialTheme.colorScheme.surface
                                 ) {
                                     DropdownMenuItem(
-                                        text = { Text("Thermal Policy: ${thermalPolicy.replaceFirstChar { it.uppercase() }}", color = textColor) },
+                                        text = { Text(stringResource(R.string.thermal_policy_fmt, thermalPolicy.replaceFirstChar { it.uppercase() }), color = textColor) },
                                         onClick = { showMenu = false; showPolicyDialog = true },
                                         leadingIcon = { Icon(Icons.Rounded.Policy, null, tint = effectivePrimary) }
                                     )
                                     DropdownMenuItem(
-                                        text = { Text("Auto Refresh", color = textColor) },
+                                        text = { Text(stringResource(R.string.thermal_auto_refresh), color = textColor) },
                                         trailingIcon = { 
                                             ZkmSwitch(
                                                 checked = isAutoRefresh, 
@@ -508,7 +508,7 @@ fun AdvanceTabContent(
                         )
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(stringResource(R.string.lp_v_0), style = MaterialTheme.typography.labelSmall, color = subTextColor)
-                            Text("Current: ${localPowerMode.toInt()}", style = MaterialTheme.typography.labelSmall, color = primaryColor, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.thermal_current_fmt, localPowerMode.toInt()), style = MaterialTheme.typography.labelSmall, color = primaryColor, fontWeight = FontWeight.Bold)
                             Text(stringResource(R.string.lp_v_3), style = MaterialTheme.typography.labelSmall, color = subTextColor)
                         }
                     }
@@ -557,7 +557,7 @@ fun AdvanceTabContent(
                 )
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(stringResource(R.string.lp_level_0), style = MaterialTheme.typography.labelSmall, color = subTextColor)
-                    Text("Level ${localThermalLevel.toInt()}", style = MaterialTheme.typography.labelSmall, color = primaryColor, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.thermal_level_fmt, localThermalLevel.toInt()), style = MaterialTheme.typography.labelSmall, color = primaryColor, fontWeight = FontWeight.Bold)
                     Text(stringResource(R.string.lp_level_2), style = MaterialTheme.typography.labelSmall, color = subTextColor)
                 }
             }
@@ -568,7 +568,7 @@ fun AdvanceTabContent(
                 AdvanceSectionCard("Thermal Sconfig Profile", "Adjust thermal profile for performance tuning.", isGlassActive, hazeState, cardColor, textColor, subTextColor) {
                     val sconfigData = listOf(Pair("Not set", -1), Pair("Normal", 0), Pair("Extreme", 2), Pair("Incalls", 8), Pair("Dynamic", 10), Pair("PUBG", 13), Pair("Thermal 20", 20), Pair("Game", 40), Pair("Camera", 42), Pair("Game 2", 50), Pair("YouTube", 51))
                     var localSconfig by remember(sconfigIndex) { mutableFloatStateOf(sconfigIndex) }
-                    Text("Current Profile: ${sconfigData[localSconfig.toInt()].first}", style = MaterialTheme.typography.labelMedium, color = primaryColor, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.thermal_current_profile_fmt, sconfigData[localSconfig.toInt()].first), style = MaterialTheme.typography.labelMedium, color = primaryColor, fontWeight = FontWeight.Bold)
                     ZkmSlider(
                         value = localSconfig,
                         onValueChange = { localSconfig = it },

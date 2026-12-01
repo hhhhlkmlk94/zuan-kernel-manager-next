@@ -872,8 +872,8 @@ fun AppDetailScreen(
                                             Text(app.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = textColor)
                                             Text(app.packageName, style = MaterialTheme.typography.bodySmall, color = effectivePrimary)
                                             Spacer(modifier = Modifier.height(4.dp))
-                                            Text("Version: ${app.versionName} (${app.versionCode})", style = MaterialTheme.typography.bodySmall, color = subTextColor)
-                                            Text("Total Activity: ${app.activityCount}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, color = subTextColor)
+                                            Text(stringResource(R.string.al_version_fmt, app.versionName, app.versionCode), style = MaterialTheme.typography.bodySmall, color = subTextColor)
+                                            Text(stringResource(R.string.al_total_activity_fmt, app.activityCount), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, color = subTextColor)
                                         }
                                     }
                                 }

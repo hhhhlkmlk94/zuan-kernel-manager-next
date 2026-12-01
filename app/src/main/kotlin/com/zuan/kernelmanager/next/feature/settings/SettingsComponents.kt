@@ -367,19 +367,19 @@ fun SimpleColorPickerDialog(
                         .border(1.dp, Color.Gray, RoundedCornerShape(16.dp))
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                Text("Red: ${(red * 255).toInt()}", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.color_red_fmt, (red * 255).toInt()), style = MaterialTheme.typography.bodySmall)
                 ZkmSlider(
                     value = red, 
                     onValueChange = { red = it }, 
                     colors = SliderDefaults.colors(thumbColor = Color.Red, activeTrackColor = Color.Red)
                 )
-                Text("Green: ${(green * 255).toInt()}", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.color_green_fmt, (green * 255).toInt()), style = MaterialTheme.typography.bodySmall)
                 ZkmSlider(
                     value = green, 
                     onValueChange = { green = it }, 
                     colors = SliderDefaults.colors(thumbColor = Color.Green, activeTrackColor = Color.Green)
                 )
-                Text("Blue: ${(blue * 255).toInt()}", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.color_blue_fmt, (blue * 255).toInt()), style = MaterialTheme.typography.bodySmall)
                 ZkmSlider(
                     value = blue, 
                     onValueChange = { blue = it }, 

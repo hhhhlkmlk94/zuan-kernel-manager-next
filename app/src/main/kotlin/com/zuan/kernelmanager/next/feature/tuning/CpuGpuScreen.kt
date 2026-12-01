@@ -382,7 +382,7 @@ fun CpusetCard(
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(cpuset.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = titleColor)
-                Text("Cores: ${cpuset.value}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(R.string.cpuset_cores_fmt, cpuset.value), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             }
             Icon(Icons.Rounded.Edit, null, modifier = Modifier.size(18.dp), tint = subtitleColor)
         }
