@@ -27,10 +27,6 @@ android {
         
         // DEFAULT VALUE - TARUH DI SINI
         buildConfigField("boolean", "ENABLE_BETA_FEATURES", "true")
-
-        ndk {
-            abiFilters += onlyAbi
-        }
     }
 
     splits {
