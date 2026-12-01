@@ -83,6 +83,20 @@ jobs:
               print(f"{dst_path}: Verified {len(dst)} string entries.")
           EOF
           ./gradlew :app:testDebugUnitTest :terminal-emulator:testDebugUnitTest :app:lintDebug -PonlyAbi=arm64-v8a --no-daemon
+          python3 - <<'EOF'
+          import json
+          with open("app/build/reports/lint-results-debug.sarif", encoding="utf-8") as f:
+              sarif = json.load(f)
+          zh_errors = []
+          for run in sarif.get("runs", []):
+              for res in run.get("results", []):
+                  if res.get("level") == "error":
+                      locs = [l.get("physicalLocation", {}).get("artifactLocation", {}).get("uri", "") for l in res.get("locations", [])]
+                      if any("values-zh-rCN" in u for u in locs):
+                          zh_errors.append((res.get("ruleId"), locs, res.get("message", {}).get("text")))
+          assert not zh_errors, f"Lint errors in values-zh-rCN: {zh_errors}"
+          print("Verified 0 lint errors in values-zh-rCN.")
+          EOF
 
       - name: Read app metadata
         id: meta
