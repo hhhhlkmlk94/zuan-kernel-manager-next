@@ -131,12 +131,7 @@ internal object GpuParse {
             FreqStyle.BIGGEST -> tokens(text).maxOrNull()?.let(::toMhz)
             FreqStyle.MTK_TABLE -> {
                 val active = Regex("""\[\s*\d+\s*\*\s*]\s*freq\s*[:=]\s*(\d+)""").find(text)
-                val m = active?.groupValues?.get(1)?.toLongOrNull()?.let(::toMhz)
-                if (m != null && m > 0) m else {
-                    Regex("""freq\s*[:=]\s*(\d+)""").findAll(text)
-                        .mapNotNull { it.groupValues.getOrNull(1)?.toLongOrNull()?.let(::toMhz) }
-                        .firstOrNull { it > 0 }
-                }
+                active?.groupValues?.get(1)?.toLongOrNull()?.let(::toMhz)?.takeIf { it > 0 }
             }
             FreqStyle.DUMP -> {
                 val cur = Regex("""(?i)cur\w*freq\w*\s*[=:]\s*(\d+)""").find(text)
